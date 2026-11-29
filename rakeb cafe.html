@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakeb Cafe & Restaurants | Holeta, Ethiopia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37',
+                            dark: '#0f0f11',
+                            card: '#18181b',
+                            accent: '#e11d48'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Dark Theme Default Variables */
+        body.theme-dark {
+            background-color: #09090b;
+            color: #f4f4f5;
+        }
+        body.theme-dark .nav-bg {
+            background-color: rgba(9, 9, 11, 0.95);
+            border-color: #27272a;
+        }
+        body.theme-dark .glass-card {
+            background: rgba(24, 24, 27, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: #f4f4f5;
+        }
+        body.theme-dark .input-field {
+            background-color: #18181b;
+            border-color: #27272a;
+            color: #ffffff;
+        }
+
+        /* Light Theme Overrides */
+        body.theme-light {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        body.theme-light .nav-bg {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-color: #e2e8f0;
+        }
+        body.theme-light .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            color: #0f172a;
+        }
+        body.theme-light .input-field {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+        body.theme-light .hero-bg {
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(248, 250, 252, 0.95)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+        }
+        body.theme-dark .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.78), rgba(9, 9, 11, 0.95)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+        }
+
+        /* Page View Switch Animations */
+        .page-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .page-view.active-page {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="theme-dark antialiased flex flex-col min-h-screen selection:bg-amber-500 selection:text-zinc-950">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 nav-bg backdrop-blur-md border-b transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+            <!-- Secret Trigger: Click RAKEB logo 5 times within 3s to reveal Admin mode -->
+            <div onclick="handleLogoClick()" class="flex items-center space-x-2 cursor-pointer select-none">
+                <span class="text-xl font-serif font-bold tracking-wider text-amber-500">RAKEB</span>
+                <span class="hidden sm:inline-block text-[10px] uppercase tracking-widest opacity-70 border-l border-zinc-700 pl-2">Cafe & Restaurants</span>
+            </div>
+            
+            <!-- Navigation Pages (No Admin button visible) -->
+            <nav class="hidden md:flex items-center space-x-1 font-medium text-xs">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-3 py-1.5 rounded-lg text-amber-500 hover:text-amber-500 transition-all">Home</button>
+                <button onclick="navigateTo('menu')" id="nav-menu" class="nav-btn px-3 py-1.5 rounded-lg text-zinc-300 hover:text-amber-500 transition-all">Digital Menu</button>
+                <button onclick="navigateTo('about')" id="nav-about" class="nav-btn px-3 py-1.5 rounded-lg text-zinc-300 hover:text-amber-500 transition-all">About Us</button>
+                <button onclick="navigateTo('reservation')" id="nav-reservation" class="nav-btn px-3 py-1.5 rounded-lg text-zinc-300 hover:text-amber-500 transition-all">Book Table</button>
+                <button onclick="navigateTo('contact')" id="nav-contact" class="nav-btn px-3 py-1.5 rounded-lg text-zinc-300 hover:text-amber-500 transition-all">Contact</button>
+            </nav>
+
+            <div class="flex items-center space-x-2">
+                <!-- Theme Switcher Toggle Button -->
+                <button onclick="toggleTheme()" id="theme-toggle-btn" class="p-2 rounded-lg bg-zinc-800/60 hover:bg-zinc-700 text-amber-400 text-xs transition-all flex items-center space-x-1" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-sun text-sm" id="theme-icon"></i>
+                    <span class="hidden sm:inline text-[10px] font-semibold" id="theme-label">Light</span>
+                </button>
+
+                <a href="tel:0983856656" class="hidden md:flex items-center space-x-1.5 text-xs font-semibold bg-amber-500 text-zinc-950 px-3 py-1.5 rounded-lg hover:bg-amber-400 transition-all">
+                    <i class="fa-solid fa-phone text-xs"></i>
+                    <span>098 385 6656</span>
+                </a>
+
+                <!-- Mobile Menu Icon -->
+                <button id="mobile-menu-btn" class="md:hidden text-zinc-300 hover:text-amber-500 focus:outline-none p-1.5">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-b border-zinc-800 px-5 py-2.5 space-y-1.5 text-xs">
+            <button onclick="navigateTo('home')" class="block w-full text-left py-1 text-zinc-300 hover:text-amber-500">Home</button>
+            <button onclick="navigateTo('menu')" class="block w-full text-left py-1 text-zinc-300 hover:text-amber-500">Digital Menu</button>
+            <button onclick="navigateTo('about')" class="block w-full text-left py-1 text-zinc-300 hover:text-amber-500">About Us</button>
+            <button onclick="navigateTo('reservation')" class="block w-full text-left py-1 text-zinc-300 hover:text-amber-500">Book Table</button>
+            <button onclick="navigateTo('contact')" class="block w-full text-left py-1 text-zinc-300 hover:text-amber-500">Contact</button>
+            <div class="pt-2 border-t border-zinc-800 flex items-center justify-between">
+                <a href="tel:0983856656" class="flex items-center justify-center space-x-2 w-full bg-amber-500 text-zinc-950 font-semibold py-1.5 rounded-lg">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Call 098 385 6656</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow pt-14">
+
+        <!-- 1. HOME PAGE VIEW -->
+        <section id="page-home" class="page-view active-page hero-bg px-4 sm:px-6 py-10 sm:py-16">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <div class="inline-flex items-center space-x-2 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full text-amber-500 text-xs uppercase tracking-wider">
+                    <i class="fa-solid fa-star text-[10px]"></i>
+                    <span>Holeta's 24/7 Premier Cafe & Dining</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+                    Savor Authentic Flavors & Fresh Coffee at <span class="text-amber-500">Rakeb</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto font-light leading-relaxed">
+                    Freshly roasted Ethiopian coffee, artisan pastries, cold-pressed juices, and hearty traditional & international dishes crafted day and night in Holeta.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
+                    <button onclick="navigateTo('menu')" class="w-full sm:w-auto bg-amber-500 text-zinc-950 font-bold px-6 py-2.5 rounded-xl hover:bg-amber-400 transition-all text-xs shadow-md">
+                        View Digital Menu
+                    </button>
+                    <button onclick="navigateTo('reservation')" class="w-full sm:w-auto bg-zinc-900/90 border border-zinc-700 text-white font-bold px-6 py-2.5 rounded-xl hover:bg-zinc-800 hover:border-amber-500/50 transition-all text-xs">
+                        Book a Table
+                    </button>
+                </div>
+                <div class="pt-6 flex flex-wrap items-center justify-center gap-4 text-zinc-400 text-xs">
+                    <div class="flex items-center space-x-1.5">
+                        <i class="fa-solid fa-location-dot text-amber-500"></i>
+                        <span>Holeta, Oromia (3F7V+M7F)</span>
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <i class="fa-solid fa-clock text-amber-500"></i>
+                        <span>Open 24 Hours Daily</span>
+                    </div>
+                    <div class="flex items-center space-x-1.5">
+                        <i class="fa-solid fa-phone text-amber-500"></i>
+                        <span>098 385 6656</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. DIGITAL MENU PAGE VIEW -->
+        <section id="page-menu" class="page-view max-w-7xl mx-auto px-4 sm:px-6 py-6">
+            <div class="text-center space-y-1 mb-5">
+                <span class="text-amber-500 text-[10px] uppercase tracking-widest font-semibold">Freshly Prepared 24/7</span>
+                <h2 class="text-2xl sm:text-3xl font-bold">Digital Cafe & Restaurant Menu</h2>
+                <p class="text-zinc-400 max-w-lg mx-auto text-xs">
+                    Explore our freshly baked pastries, Ethiopian dishes, specialty coffee, and cold drinks with live ETB prices.
+                </p>
+            </div>
+
+            <!-- Categories -->
+            <div class="flex flex-wrap justify-center gap-2 mb-6" id="category-tabs">
+                <button onclick="filterMenu('all', event)" class="menu-cat-btn active-cat bg-amber-500 text-zinc-950 font-semibold px-4 py-1.5 rounded-full text-xs transition-all shadow-md">All Items</button>
+                <button onclick="filterMenu('pastries', event)" class="menu-cat-btn bg-zinc-900 text-zinc-300 border border-zinc-800 px-4 py-1.5 rounded-full text-xs hover:bg-zinc-800 transition-all">Cafe & Pastries</button>
+                <button onclick="filterMenu('mains', event)" class="menu-cat-btn bg-zinc-900 text-zinc-300 border border-zinc-800 px-4 py-1.5 rounded-full text-xs hover:bg-zinc-800 transition-all">Traditional & Mains</button>
+                <button onclick="filterMenu('cold', event)" class="menu-cat-btn bg-zinc-900 text-zinc-300 border border-zinc-800 px-4 py-1.5 rounded-full text-xs hover:bg-zinc-800 transition-all">Cold Drinks & Juices</button>
+                <button onclick="filterMenu('hot', event)" class="menu-cat-btn bg-zinc-900 text-zinc-300 border border-zinc-800 px-4 py-1.5 rounded-full text-xs hover:bg-zinc-800 transition-all">Hot Beverages</button>
+            </div>
+
+            <!-- Dynamic Menu Grid -->
+            <div id="public-menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Injected via JavaScript -->
+            </div>
+        </section>
+
+        <!-- 3. ABOUT US PAGE VIEW -->
+        <section id="page-about" class="page-view max-w-6xl mx-auto px-4 sm:px-6 py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                <div class="space-y-3">
+                    <span class="text-amber-500 text-[10px] uppercase tracking-widest font-semibold">Our Story & Hospitality</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">Holeta's Warmest 24-Hour Cafe & Dining Destination</h2>
+                    <p class="leading-relaxed font-light text-xs sm:text-sm opacity-90">
+                        Situated along the main road in Holeta Sadamo, <strong>Rakeb Cafe and Restaurants</strong> welcomes travelers, families, and local guests 24 hours a day with genuine Ethiopian hospitality.
+                    </p>
+                    <p class="text-zinc-400 leading-relaxed font-light text-xs">
+                        From our glass-displayed fresh pastries and chilled refreshment counter to rich highland macchiatos and sizzling traditional main dishes, every item is prepared with care and cleanliness.
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="glass-card p-3.5 rounded-xl">
+                            <span class="block text-2xl font-serif font-bold text-amber-500">24/7</span>
+                            <span class="text-[10px] text-zinc-400 uppercase tracking-wider">Open Hours Daily</span>
+                        </div>
+                        <div class="glass-card p-3.5 rounded-xl">
+                            <span class="block text-2xl font-serif font-bold text-amber-500">5.0 ★</span>
+                            <span class="text-[10px] text-zinc-400 uppercase tracking-wider">Top Google Rating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="glass-card rounded-2xl p-2 overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=800&q=80" alt="Rakeb Cafe Atmosphere" class="w-full h-56 sm:h-72 object-cover rounded-xl" onerror="this.src='https://placehold.co/800x600/18181b/d4af37?text=Rakeb+Cafe+Holeta'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. RESERVATION PAGE VIEW -->
+        <section id="page-reservation" class="page-view max-w-3xl mx-auto px-4 sm:px-6 py-6">
+            <div class="glass-card rounded-2xl p-4 sm:p-6 border shadow-xl">
+                <div class="text-center space-y-0.5 mb-4">
+                    <span class="text-amber-500 text-[10px] uppercase tracking-widest font-semibold">Verified Reservation</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">Book Your Table</h2>
+                    <p class="text-zinc-400 text-xs">Fill details, upload ID, and process deposit to confirm your table at Rakeb Cafe.</p>
+                </div>
+
+                <form id="reservation-form" class="space-y-3.5 text-xs">
+                    <!-- Guest Details -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block uppercase tracking-wider font-semibold mb-1">Full Name *</label>
+                            <input type="text" id="res-name" required class="input-field w-full rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-amber-500" placeholder="e.g. Abdu Kedir">
+                        </div>
+                        <div>
+                            <label class="block uppercase tracking-wider font-semibold mb-1">Phone Number *</label>
+                            <input type="tel" id="res-phone" required class="input-field w-full rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-amber-500" placeholder="0983856656">
+                        </div>
+                    </div>
+
+                    <!-- Identification Details & Photo Upload -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block uppercase tracking-wider font-semibold mb-1">National ID / Passport No. *</label>
+                            <input type="text" id="res-idno" required class="input-field w-full rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-amber-500" placeholder="FAN-123456 or Kebele ID">
+                        </div>
+                        <div>
+                            <label class="block uppercase tracking-wider font-semibold mb-1">Upload ID / Passport Photo *</label>
+                            <input type="file" id="res-id-file" accept="image/*" required class="input-field w-full rounded-lg p-1.5 text-[10px] file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[10px] file:bg-amber-500 file:text-zinc-950 file:font-bold hover:file:bg-amber-400">
+                        </div>
+                    </div>
+
+                    <!-- Date, Time & Guests -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block uppercase tracking-wider font-semibold mb-1">Date *</label>
+                            <input type="date" id="res-date" required class="input-field w-full rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block uppercase tracking-wider font-semibold mb-1">Time (24/7 Service) *</label>
+                            <select id="res-time" required class="input-field w-full rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                                <option value="">Select Time</option>
+                                <option value="08:00 AM">08:00 AM (Breakfast & Coffee)</option>
+                                <option value="12:30 PM">12:30 PM (Lunch)</option>
+                                <option value="04:00 PM">04:00 PM (Afternoon Pastry)</option>
+                                <option value="07:30 PM">07:30 PM (Dinner)</option>
+                                <option value="11:00 PM">11:00 PM (Late Night)</option>
+                                <option value="02:00 AM">02:00 AM (24/7 Night Shift)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block uppercase tracking-wider font-semibold mb-1">Guests *</label>
+                            <select id="res-guests" required class="input-field w-full rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                                <option value="1 Person">1 Person (Deposit: 200 ETB)</option>
+                                <option value="2 People" selected>2 People (Deposit: 400 ETB)</option>
+                                <option value="4 People">4 People (Deposit: 800 ETB)</option>
+                                <option value="6 People">6 People (Deposit: 1,200 ETB)</option>
+                                <option value="8+ People">8+ Group/Family (Deposit: 2,000 ETB)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block uppercase tracking-wider font-semibold mb-1">Seating Area Preference</label>
+                        <select id="res-seating" class="input-field w-full rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+                            <option value="Main Cafe Hall">Main Cafe Hall</option>
+                            <option value="Family Dining Area">Family Dining Area</option>
+                            <option value="Outdoor Patio">Outdoor Patio</option>
+                            <option value="VIP Corner">VIP Corner</option>
+                        </select>
+                    </div>
+
+                    <!-- PRE-PAYMENT SECTION REQUIRED FIRST (DYNAMIC BANK INFO) -->
+                    <div class="bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-xl space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-amber-500 uppercase tracking-wider text-[11px] flex items-center space-x-1.5">
+                                <i class="fa-solid fa-wallet"></i>
+                                <span>Pre-Payment Verification (Required First)</span>
+                            </h4>
+                            <span class="text-[10px] bg-amber-500 text-zinc-950 font-bold px-2 py-0.5 rounded">Deposit Required</span>
+                        </div>
+                        <p class="text-[11px] text-zinc-300 leading-normal">
+                            Please transfer the table reservation deposit via <strong>Telebirr</strong> or <strong>CBE</strong> before submitting:
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                            <div class="bg-zinc-900/80 p-2 rounded-lg border border-zinc-800">
+                                <span class="text-amber-400 font-bold block">Telebirr Account:</span>
+                                <span class="font-mono text-xs text-white" id="display-tele-num">098 385 6656</span> (<span class="text-zinc-300" id="display-tele-name">Rakeb Cafe</span>)
+                            </div>
+                            <div class="bg-zinc-900/80 p-2 rounded-lg border border-zinc-800">
+                                <span class="text-amber-400 font-bold block">CBE Account:</span>
+                                <span class="font-mono text-xs text-white" id="display-cbe-num">1000234567891</span> (<span class="text-zinc-300" id="display-cbe-name">Rakeb Cafe & Rest</span>)
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            <div>
+                                <label class="block uppercase tracking-wider font-semibold mb-1">Transaction ID / Reference No. *</label>
+                                <input type="text" id="res-txid" required class="input-field w-full rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-amber-500" placeholder="e.g. TXN987654321">
+                            </div>
+                            <div>
+                                <label class="block uppercase tracking-wider font-semibold mb-1">Upload Receipt Screenshot (Optional)</label>
+                                <input type="file" id="res-receipt-file" accept="image/*" class="input-field w-full rounded-lg p-1 text-[10px] file:mr-2 file:py-0.5 file:px-2 file:rounded-md file:border-0 file:text-[9px] file:bg-zinc-800 file:text-amber-400">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block uppercase tracking-wider font-semibold mb-1">Special Notes / Requests</label>
+                        <textarea id="res-notes" rows="2" class="input-field w-full rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-amber-500" placeholder="Birthday cake order, group coffee ceremony, dietary preferences..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-2.5 rounded-xl transition-all shadow-md flex items-center justify-center space-x-2 text-xs">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Submit Booking & Payment for Admin Verification</span>
+                    </button>
+                </form>
+
+                <div id="res-success" class="hidden mt-4 bg-emerald-950/90 border border-emerald-500/40 text-emerald-200 p-4 rounded-xl text-center space-y-2">
+                    <i class="fa-solid fa-circle-check text-3xl text-emerald-400"></i>
+                    <h3 class="text-lg font-serif font-bold text-white">Booking & Payment Submitted!</h3>
+                    <p id="res-success-text" class="text-xs leading-relaxed"></p>
+                    <button onclick="resetResForm()" class="text-xs bg-emerald-800 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-medium">Make Another Booking</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT PAGE VIEW -->
+        <section id="page-contact" class="page-view max-w-6xl mx-auto px-4 sm:px-6 py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="space-y-3">
+                    <span class="text-amber-500 text-[10px] uppercase tracking-widest font-semibold">Location & Contact</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">Find & Reach Us in Holeta</h2>
+                    <p class="text-zinc-400 text-xs">
+                        Visit us at Holeta Sadamo along the A4 highway or call our front desk anytime—day or night.
+                    </p>
+
+                    <div class="space-y-2.5 pt-1 text-xs">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500 shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Address</h4>
+                                <p class="text-zinc-400">3F7V+M7F, Holeta Sadamo (A4 Main Road), Holeta, Ethiopia</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500 shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Direct Phone Number</h4>
+                                <p class="text-zinc-400">098 385 6656</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Opening Hours</h4>
+                                <p class="text-zinc-400">Open 24 Hours Daily (Monday – Sunday)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="tel:0983856656" class="inline-flex items-center space-x-2 bg-amber-500 text-zinc-950 text-xs font-bold px-4 py-2 rounded-xl hover:bg-amber-400 transition-all">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Call 098 385 6656 Now</span>
+                    </a>
+                </div>
+
+                <div class="glass-card rounded-2xl p-2.5 overflow-hidden flex flex-col justify-between">
+                    <div class="relative h-56 lg:h-64 rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=800&q=80" alt="Holeta Map" class="w-full h-full object-cover filter brightness-75">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-3 left-3 right-3 bg-zinc-950/90 backdrop-blur-md p-2.5 rounded-lg border border-amber-500/30 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-serif font-bold text-white text-xs">Rakeb Cafe and Restaurants</h4>
+                                <p class="text-[10px] text-amber-400">3F7V+M7F, Holeta, Ethiopia</p>
+                            </div>
+                            <a href="https://maps.google.com/?q=Rakeb+Cafe+and+Restaurants+Holeta" target="_blank" rel="noopener" class="bg-amber-500 text-zinc-950 text-[10px] font-bold px-3 py-1.5 rounded-lg hover:bg-amber-400">
+                                Open Map
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SECRET ADMIN PAGE VIEW (Triggered ONLY by tapping RAKEB logo 5 times) -->
+        <section id="page-admin" class="page-view max-w-7xl mx-auto px-4 sm:px-6 py-6">
+            <!-- Admin Authentication Box -->
+            <div id="admin-auth-box" class="max-w-sm mx-auto glass-card rounded-2xl p-5 border border-amber-500/30 text-center space-y-3">
+                <div class="w-10 h-10 bg-amber-500/10 text-amber-500 rounded-full flex items-center justify-center mx-auto text-lg border border-amber-500/30">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold font-serif">Rakeb Admin Portal Login</h2>
+                    <p class="text-[10px] text-zinc-400 mt-0.5">Enter passcode to manage Menu, Bank Info, and Reservations.</p>
+                </div>
+                <form id="admin-login-form" class="space-y-2.5">
+                    <div>
+                        <div class="relative">
+                            <input type="password" id="admin-pass-input" placeholder="Enter Password (5555)" class="input-field w-full rounded-lg pl-3 pr-9 py-2 text-center tracking-widest text-xs font-bold text-amber-500 focus:outline-none focus:border-amber-500">
+                            <button type="button" onclick="togglePasswordVisibility('admin-pass-input', 'eye-admin-login')" class="absolute inset-y-0 right-0 px-3 flex items-center text-zinc-400 hover:text-amber-500 transition-colors" title="Show/Hide Password">
+                                <i id="eye-admin-login" class="fa-solid fa-eye text-xs"></i>
+                            </button>
+                        </div>
+                        <p id="admin-auth-err" class="hidden text-[10px] text-red-400 mt-1">Incorrect passcode! Default passcode is 5555</p>
+                    </div>
+                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-2 rounded-lg text-xs transition-all">
+                        Unlock Admin Panel
+                    </button>
+                </form>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="admin-dashboard" class="hidden space-y-4">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-zinc-800 pb-2.5 gap-2">
+                    <div>
+                        <span class="text-amber-500 text-[10px] uppercase tracking-widest font-semibold">Rakeb Cafe & Restaurants Manager</span>
+                        <h2 class="text-xl sm:text-2xl font-serif font-bold">Admin Dashboard</h2>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <!-- CHANGE PASSWORD BUTTON -->
+                        <button onclick="changeAdminPassword()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-amber-400 border border-amber-500/30 px-3 py-1.5 rounded-lg transition-all flex items-center space-x-1">
+                            <i class="fa-solid fa-key"></i>
+                            <span>Change Password</span>
+                        </button>
+                        <button onclick="logoutAdmin()" class="text-xs bg-zinc-900 hover:bg-red-950 text-red-400 border border-red-500/30 px-3 py-1.5 rounded-lg transition-all flex items-center space-x-1">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Lock / Logout</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <!-- COLUMN 1: ADD MENU & BANK SETTINGS -->
+                    <div class="lg:col-span-1 space-y-4">
+                        <!-- ADD NEW MENU ITEM FORM -->
+                        <div class="glass-card p-4 rounded-2xl space-y-3 border border-amber-500/20">
+                            <h3 class="text-sm font-serif font-bold text-amber-500 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-plus-circle text-xs"></i>
+                                <span>Add Menu Item (Two-Way Photos)</span>
+                            </h3>
+                            <form id="add-menu-form" class="space-y-2.5 text-xs">
+                                <div>
+                                    <label class="block font-semibold mb-1">Item Title / Name *</label>
+                                    <input type="text" id="item-title" required class="input-field w-full rounded-lg p-2 text-xs focus:outline-none focus:border-amber-500" placeholder="e.g. Special Shekla Tibs">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block font-semibold mb-1">Category *</label>
+                                        <select id="item-category" required class="input-field w-full rounded-lg p-2 text-xs focus:outline-none focus:border-amber-500">
+                                            <option value="pastries">Cafe & Pastries</option>
+                                            <option value="mains">Traditional & Mains</option>
+                                            <option value="cold">Cold Drinks & Juices</option>
+                                            <option value="hot">Hot Beverages</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block font-semibold mb-1">Price (ETB) *</label>
+                                        <input type="number" id="item-price" required min="1" class="input-field w-full rounded-lg p-2 text-xs focus:outline-none focus:border-amber-500" placeholder="450">
+                                    </div>
+                                </div>
+
+                                <!-- TWO WAYS TO ADD PHOTOS -->
+                                <div class="bg-zinc-900/50 p-2.5 rounded-xl border border-zinc-800 space-y-2">
+                                    <label class="block font-bold text-amber-500 text-[10px] uppercase tracking-wider">Photo Option 1: Direct URL Link</label>
+                                    <input type="url" id="item-img-url" class="input-field w-full rounded-lg p-2 text-xs focus:outline-none focus:border-amber-500" placeholder="https://images.unsplash.com/...">
+                                    
+                                    <div class="text-center text-[9px] text-zinc-500 font-bold uppercase">— OR —</div>
+
+                                    <label class="block font-bold text-amber-500 text-[10px] uppercase tracking-wider">Photo Option 2: Upload File</label>
+                                    <input type="file" id="item-img-file" accept="image/*" class="input-field w-full rounded-lg p-1 text-[10px] file:mr-2 file:py-0.5 file:px-2 file:rounded-md file:border-0 file:text-[9px] file:bg-amber-500 file:text-zinc-950 file:font-bold hover:file:bg-amber-400">
+                                </div>
+
+                                <div>
+                                    <label class="block font-semibold mb-1">Description</label>
+                                    <textarea id="item-desc" rows="2" class="input-field w-full rounded-lg p-2 text-xs focus:outline-none focus:border-amber-500" placeholder="Short appetizing description..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-2 rounded-lg text-xs transition-all shadow-md">
+                                    <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Save to Digital Menu
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- BANK ACCOUNT SETTINGS FORM FOR ADMINS -->
+                        <div class="glass-card p-4 rounded-2xl space-y-3 border border-amber-500/20">
+                            <h3 class="text-sm font-serif font-bold text-amber-500 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-university text-xs"></i>
+                                <span>System Bank Account Information</span>
+                            </h3>
+                            <form id="bank-settings-form" class="space-y-2.5 text-xs">
+                                <div>
+                                    <label class="block font-semibold mb-1">Telebirr Account Number *</label>
+                                    <input type="text" id="bank-tele-num" required class="input-field w-full rounded-lg p-2 text-xs focus:outline-none focus:border-amber-500">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold mb-1">Telebirr Account Name *</label>
+                                    <input type="text" id="bank-tele-name" required class="input-field w-full rounded-lg p-2 text-xs focus:outline-none focus:border-amber-500">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold mb-1">CBE Account Number *</label>
+                                    <input type="text" id="bank-cbe-num" required class="input-field w-full rounded-lg p-2 text-xs focus:outline-none focus:border-amber-500">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold mb-1">CBE Account Name *</label>
+                                    <input type="text" id="bank-cbe-name" required class="input-field w-full rounded-lg p-2 text-xs focus:outline-none focus:border-amber-500">
+                                </div>
+                                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-2 rounded-lg text-xs transition-all shadow-md">
+                                    <i class="fa-solid fa-save mr-1"></i> Update Bank Details
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- MANAGING EXISTING MENU & VERIFYING BOOKINGS -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <!-- Live Reservations & Payments Panel -->
+                        <div class="glass-card p-4 rounded-2xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-serif font-bold text-amber-500 flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-receipt text-xs"></i>
+                                    <span>Verified Bookings & Payments</span>
+                                </h3>
+                                <span id="res-count-badge" class="bg-amber-500/20 text-amber-500 text-[10px] px-2 py-0.5 rounded-full font-bold">0 Bookings</span>
+                            </div>
+                            <div id="admin-bookings-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                                <!-- Injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Live Menu Admin List -->
+                        <div class="glass-card p-4 rounded-2xl space-y-3">
+                            <h3 class="text-sm font-serif font-bold text-amber-500 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-utensils text-xs"></i>
+                                <span>Manage Published Menu Items</span>
+                            </h3>
+                            <div id="admin-menu-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                                <!-- Injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-3 px-4 text-center text-zinc-500 text-[10px]">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5">
+            <div>
+                <span class="text-sm font-serif font-bold text-amber-500">RAKEB</span>
+                <span class="text-zinc-500 ml-2">Holeta, Oromia (3F7V+M7F) • Open 24/7 • Phone: 098 385 6656</span>
+            </div>
+            <p>&copy; 2026 Rakeb Cafe and Restaurants. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- App Logic -->
+    <script>
+        const defaultMenuItems = [
+            {
+                id: '1',
+                title: 'Holeta Highland Macchiato & Jebena Buna',
+                category: 'hot',
+                price: 65,
+                desc: 'Single-origin Ethiopian Arabica freshly roasted and brewed to perfection with velvety steamed milk.',
+                img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: '2',
+                title: 'Fresh Cream Gateau & Puff Pastry',
+                category: 'pastries',
+                price: 140,
+                desc: 'Layered vanilla and chocolate sponge cake slices baked fresh daily in our display counter.',
+                img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: '3',
+                title: 'Special Kitfo & Homemade Ayib',
+                category: 'mains',
+                price: 580,
+                desc: 'Finely minced prime lean beef seasoned with mitmita and niter kibbeh, served with fresh cottage cheese and kocho.',
+                img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: '4',
+                title: 'Rakeb Royal Fasting Beyaynetu Platter',
+                category: 'mains',
+                price: 290,
+                desc: 'Colorful assortment of misir wot, shiro, gomen, kik alicha, and fresh salad served on soft teff injera.',
+                img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: '5',
+                title: 'Shekla Grilled Beef Tibs Special',
+                category: 'mains',
+                price: 520,
+                desc: 'Sizzling tender beef cubes sautéed with rosemary, onions, jalapenos, and house awaze sauce.',
+                img: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: '6',
+                title: 'Fresh Avocado & Mango Layered Spris',
+                category: 'cold',
+                price: 160,
+                desc: 'Thick cold-pressed avocado, ripe mango, and papaya layered with a squeeze of fresh lime.',
+                img: 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: '7',
+                title: 'Butter Croissant & Honey Chechebsa',
+                category: 'pastries',
+                price: 190,
+                desc: 'Flaky golden croissants and warm spiced flatbread drizzled with pure highland honey.',
+                img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: '8',
+                title: 'Chilled Soft Drinks & Ambo Mineral Water',
+                category: 'cold',
+                price: 60,
+                desc: 'Ice-cold Pepsi, Mirinda, 7UP, and sparkling Ambo water straight from our chiller.',
+                img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: '9',
+                title: 'Spiced Ethiopian Tea & Ginger Infusion',
+                category: 'hot',
+                price: 50,
+                desc: 'Fragrant black tea brewed with fresh ginger root, cinnamon stick, cloves, and cardamom.',
+                img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // State Management (Persisted under rakeb_* keys)
+        let menuItems = JSON.parse(localStorage.getItem('rakeb_menu')) || defaultMenuItems;
+        let reservations = JSON.parse(localStorage.getItem('rakeb_bookings')) || [];
+        let adminPass = localStorage.getItem('rakeb_admin_pass') || '5555';
+        
+        // Bank Account Settings State
+        let bankSettings = JSON.parse(localStorage.getItem('rakeb_bank_settings')) || {
+            telebirrNum: '098 385 6656',
+            telebirrName: 'Rakeb Cafe',
+            cbeNum: '1000234567891',
+            cbeName: 'Rakeb Cafe & Rest'
+        };
+
+        let isAdminLoggedIn = false;
+        let activeCategory = 'all';
+        let currentTheme = localStorage.getItem('rakeb_theme') || 'theme-dark';
+
+        // Apply Theme on Boot
+        document.body.className = `${currentTheme} antialiased flex flex-col min-h-screen selection:bg-amber-500 selection:text-zinc-950`;
+        updateThemeUI();
+        renderBankInfo();
+
+        function toggleTheme() {
+            currentTheme = currentTheme === 'theme-dark' ? 'theme-light' : 'theme-dark';
+            localStorage.setItem('rakeb_theme', currentTheme);
+            document.body.className = `${currentTheme} antialiased flex flex-col min-h-screen selection:bg-amber-500 selection:text-zinc-950`;
+            updateThemeUI();
+        }
+
+        function updateThemeUI() {
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            if (currentTheme === 'theme-light') {
+                if (icon) icon.className = 'fa-solid fa-moon text-xs';
+                if (label) label.innerText = 'Dark';
+            } else {
+                if (icon) icon.className = 'fa-solid fa-sun text-xs';
+                if (label) label.innerText = 'Light';
+            }
+        }
+
+        // SECRET LOGO TAP COUNTER (Tap "RAKEB" logo 5 times within 3s to reveal Admin mode)
+        let logoClickCount = 0;
+        let logoClickTimer = null;
+
+        function handleLogoClick() {
+            logoClickCount++;
+            clearTimeout(logoClickTimer);
+
+            if (logoClickCount >= 5) {
+                logoClickCount = 0;
+                navigateTo('admin');
+            } else {
+                logoClickTimer = setTimeout(() => {
+                    logoClickCount = 0;
+                }, 3000);
+            }
+        }
+
+        // Render Bank Account Info into Booking page and Admin Form
+        function renderBankInfo() {
+            const dtNum = document.getElementById('display-tele-num');
+            const dtName = document.getElementById('display-tele-name');
+            const dcNum = document.getElementById('display-cbe-num');
+            const dcName = document.getElementById('display-cbe-name');
+
+            if (dtNum) dtNum.innerText = bankSettings.telebirrNum;
+            if (dtName) dtName.innerText = bankSettings.telebirrName;
+            if (dcNum) dcNum.innerText = bankSettings.cbeNum;
+            if (dcName) dcName.innerText = bankSettings.cbeName;
+
+            const atNum = document.getElementById('bank-tele-num');
+            const atName = document.getElementById('bank-tele-name');
+            const acNum = document.getElementById('bank-cbe-num');
+            const acName = document.getElementById('bank-cbe-name');
+
+            if (atNum) atNum.value = bankSettings.telebirrNum;
+            if (atName) atName.value = bankSettings.telebirrName;
+            if (acNum) acNum.value = bankSettings.cbeNum;
+            if (acName) acName.value = bankSettings.cbeName;
+        }
+
+        // Bank Settings Form Handler
+        document.getElementById('bank-settings-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            bankSettings = {
+                telebirrNum: document.getElementById('bank-tele-num').value,
+                telebirrName: document.getElementById('bank-tele-name').value,
+                cbeNum: document.getElementById('bank-cbe-num').value,
+                cbeName: document.getElementById('bank-cbe-name').value
+            };
+            localStorage.setItem('rakeb_bank_settings', JSON.stringify(bankSettings));
+            renderBankInfo();
+            showNotification("System bank account information updated successfully!");
+        });
+
+        // -------------------------------------------------------------
+        // PAGE NAVIGATION LOGIC
+        // -------------------------------------------------------------
+        function navigateTo(pageId) {
+            const views = document.querySelectorAll('.page-view');
+            views.forEach(v => v.classList.remove('active-page'));
+
+            const targetView = document.getElementById(`page-${pageId}`);
+            if (targetView) {
+                targetView.classList.add('active-page');
+            }
+
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.remove('text-amber-500');
+                btn.classList.add('text-zinc-300');
+            });
+            const activeNav = document.getElementById(`nav-${pageId}`);
+            if (activeNav && pageId !== 'admin') {
+                activeNav.classList.remove('text-zinc-300');
+                activeNav.classList.add('text-amber-500');
+            }
+
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile Menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // -------------------------------------------------------------
+        // PUBLIC MENU RENDER & FILTER
+        // -------------------------------------------------------------
+        const categoryLabels = {
+            pastries: 'Cafe & Pastries',
+            mains: 'Traditional & Mains',
+            cold: 'Cold Drinks & Juices',
+            hot: 'Hot Beverages'
+        };
+
+        function renderPublicMenu() {
+            const grid = document.getElementById('public-menu-grid');
+            grid.innerHTML = '';
+
+            const filtered = activeCategory === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === activeCategory);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-zinc-500 text-xs">No items available in this category.</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "glass-card rounded-xl overflow-hidden hover:border-amber-500/50 transition-all group";
+                card.innerHTML = `
+                    <div class="h-40 overflow-hidden relative">
+                        <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/18181b/d4af37?text=Rakeb+Cafe'">
+                        <span class="absolute top-2 right-2 bg-zinc-950/85 backdrop-blur-md text-amber-400 font-bold px-2.5 py-0.5 rounded-full text-xs border border-amber-500/30">
+                            ${item.price} ETB
+                        </span>
+                    </div>
+                    <div class="p-3.5 space-y-1.5">
+                        <h3 class="text-sm font-serif font-bold text-amber-500">${item.title}</h3>
+                        <p class="text-zinc-400 text-xs leading-relaxed line-clamp-2">${item.desc || 'Prepared fresh 24/7 with quality ingredients.'}</p>
+                        <div class="pt-1 flex items-center justify-between text-[10px] opacity-80">
+                            <span><i class="fa-solid fa-utensils mr-1 text-amber-500"></i> ${categoryLabels[item.category] || item.category}</span>
+                            <span class="text-emerald-500 font-semibold">Available 24/7</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterMenu(cat, evt) {
+            activeCategory = cat;
+            const buttons = document.querySelectorAll('.menu-cat-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-zinc-950', 'shadow-md');
+                btn.classList.add('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800');
+            });
+            if (evt && evt.target) {
+                evt.target.classList.remove('bg-zinc-900', 'text-zinc-300', 'border', 'border-zinc-800');
+                evt.target.classList.add('bg-amber-500', 'text-zinc-950', 'shadow-md');
+            }
+            renderPublicMenu();
+        }
+
+        // -------------------------------------------------------------
+        // RESERVATION WITH ID PHOTO & PRE-PAYMENT REQUIREMENT
+        // -------------------------------------------------------------
+        document.getElementById('reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('res-name').value;
+            const phone = document.getElementById('res-phone').value;
+            const idno = document.getElementById('res-idno').value;
+            const idFile = document.getElementById('res-id-file').files[0];
+            const txid = document.getElementById('res-txid').value;
+            const receiptFile = document.getElementById('res-receipt-file').files[0];
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+            const guests = document.getElementById('res-guests').value;
+            const seating = document.getElementById('res-seating').value;
+            const notes = document.getElementById('res-notes').value;
+
+            if (!idFile) {
+                showNotification("Please upload a photo of your National ID or Passport to proceed.");
+                return;
+            }
+
+            const readIdPhoto = new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => resolve(ev.target.result);
+                reader.readAsDataURL(idFile);
+            });
+
+            const readReceiptPhoto = new Promise((resolve) => {
+                if (receiptFile) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => resolve(ev.target.result);
+                    reader.readAsDataURL(receiptFile);
+                } else {
+                    resolve(null);
+                }
+            });
+
+            Promise.all([readIdPhoto, readReceiptPhoto]).then(([idPhotoUrl, receiptPhotoUrl]) => {
+                const newRes = {
+                    id: Date.now().toString(),
+                    name,
+                    phone,
+                    idno,
+                    idPhoto: idPhotoUrl,
+                    txid,
+                    receiptPhoto: receiptPhotoUrl,
+                    date,
+                    time,
+                    guests,
+                    seating,
+                    notes,
+                    status: 'Pending Verification'
+                };
+
+                reservations.unshift(newRes);
+                localStorage.setItem('rakeb_bookings', JSON.stringify(reservations));
+
+                document.getElementById('res-success-text').innerHTML = 
+                    `Thank you <strong>${newRes.name}</strong>! Deposit payment and ID uploaded.<br>
+                    Reservation submitted for <strong>${newRes.guests}</strong> on <strong>${newRes.date}</strong> at <strong>${newRes.time}</strong> (${newRes.seating}).<br>
+                    <span class="text-[10px] text-amber-300">Transaction Ref: <strong>${newRes.txid}</strong> (Status: ${newRes.status})</span>`;
+                
+                document.getElementById('reservation-form').classList.add('hidden');
+                document.getElementById('res-success').classList.remove('hidden');
+
+                renderAdminDashboard();
+            });
+        });
+
+        function resetResForm() {
+            document.getElementById('reservation-form').reset();
+            document.getElementById('reservation-form').classList.remove('hidden');
+            document.getElementById('res-success').classList.add('hidden');
+        }
+
+        // -------------------------------------------------------------
+        // ADMIN AUTHENTICATION & DASHBOARD
+        // -------------------------------------------------------------
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-pass-input').value;
+            if (pass === adminPass) {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-auth-box').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                document.getElementById('admin-auth-err').classList.add('hidden');
+                renderAdminDashboard();
+            } else {
+                document.getElementById('admin-auth-err').classList.remove('hidden');
+            }
+        });
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('admin-auth-box').classList.remove('hidden');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+        }
+
+        // CHANGE ADMIN PASSWORD FUNCTION (Custom modal with eye icon toggles)
+        function togglePasswordVisibility(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (!input || !icon) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function changeAdminPassword() {
+            const modal = document.getElementById('change-pass-modal');
+            const form = document.getElementById('change-pass-form');
+            const err = document.getElementById('change-pass-err');
+            if (!modal || !form) return;
+
+            form.reset();
+            if (err) err.classList.add('hidden');
+
+            // Reset all password inputs back to hidden with open eye icon
+            [
+                ['current-pass-input', 'eye-current-pass'],
+                ['new-pass-input', 'eye-new-pass'],
+                ['confirm-pass-input', 'eye-confirm-pass']
+            ].forEach(([inId, icId]) => {
+                const inp = document.getElementById(inId);
+                const ico = document.getElementById(icId);
+                if (inp) inp.type = 'password';
+                if (ico) {
+                    ico.classList.remove('fa-eye-slash');
+                    ico.classList.add('fa-eye');
+                }
+            });
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeChangePassModal() {
+            const modal = document.getElementById('change-pass-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        // Custom Toast Notification & Confirm Modal (replaces alert/confirm)
+        let pendingConfirmCallback = null;
+
+        function showNotification(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.innerText = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function openConfirmModal(message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            const msgEl = document.getElementById('confirm-modal-msg');
+            if (!modal || !msgEl) return;
+            msgEl.innerText = message;
+            pendingConfirmCallback = onConfirm;
+            modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            if (modal) modal.classList.add('hidden');
+            pendingConfirmCallback = null;
+        }
+
+        // ADD NEW MENU ITEM
+        document.getElementById('add-menu-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('item-title').value;
+            const category = document.getElementById('item-category').value;
+            const price = parseFloat(document.getElementById('item-price').value);
+            const desc = document.getElementById('item-desc').value;
+            const urlInput = document.getElementById('item-img-url').value;
+            const fileInput = document.getElementById('item-img-file').files[0];
+
+            function saveAndRender(imgSrc) {
+                const newItem = {
+                    id: Date.now().toString(),
+                    title,
+                    category,
+                    price,
+                    desc,
+                    img: imgSrc || 'https://placehold.co/600x400/18181b/d4af37?text=Rakeb+Menu'
+                };
+
+                menuItems.unshift(newItem);
+                localStorage.setItem('rakeb_menu', JSON.stringify(menuItems));
+                
+                renderPublicMenu();
+                renderAdminDashboard();
+
+                document.getElementById('add-menu-form').reset();
+                showNotification(`Successfully published "${title}" to the Menu!`);
+            }
+
+            if (fileInput) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    saveAndRender(evt.target.result);
+                };
+                reader.readAsDataURL(fileInput);
+            } else {
+                saveAndRender(urlInput);
+            }
+        });
+
+        // DELETE MENU ITEM
+        function deleteMenuItem(id) {
+            openConfirmModal("Are you sure you want to delete this menu item?", () => {
+                menuItems = menuItems.filter(item => item.id !== id);
+                localStorage.setItem('rakeb_menu', JSON.stringify(menuItems));
+                renderPublicMenu();
+                renderAdminDashboard();
+                showNotification("Menu item deleted.");
+            });
+        }
+
+        // DELETE RESERVATION
+        function deleteReservation(id) {
+            openConfirmModal("Remove this booking record from system?", () => {
+                reservations = reservations.filter(r => r.id !== id);
+                localStorage.setItem('rakeb_bookings', JSON.stringify(reservations));
+                renderAdminDashboard();
+                showNotification("Booking record removed.");
+            });
+        }
+
+        // TOGGLE BOOKING VERIFICATION STATUS
+        function toggleBookingStatus(id) {
+            reservations = reservations.map(r => {
+                if (r.id === id) {
+                    r.status = r.status === 'Approved' ? 'Pending Verification' : 'Approved';
+                }
+                return r;
+            });
+            localStorage.setItem('rakeb_bookings', JSON.stringify(reservations));
+            renderAdminDashboard();
+        }
+
+        // RENDER ADMIN PANELS
+        function renderAdminDashboard() {
+            renderBankInfo();
+            const resList = document.getElementById('admin-bookings-list');
+            const resCount = document.getElementById('res-count-badge');
+            if (!resList || !resCount) return;
+
+            resCount.innerText = `${reservations.length} Bookings`;
+            resList.innerHTML = '';
+
+            if (reservations.length === 0) {
+                resList.innerHTML = `<div class="text-xs text-zinc-500 py-2">No table reservations recorded yet.</div>`;
+            } else {
+                reservations.forEach(r => {
+                    const isApproved = r.status === 'Approved';
+                    const div = document.createElement('div');
+                    div.className = "bg-zinc-900 border border-zinc-800 p-3 rounded-xl space-y-2 text-xs";
+                    div.innerHTML = `
+                        <div class="flex items-start justify-between">
+                            <div class="space-y-0.5">
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-bold text-white text-xs">${r.name} (${r.guests})</span>
+                                    <span class="bg-amber-500/10 text-amber-400 text-[9px] px-1.5 py-0.5 rounded font-mono">ID: ${r.idno}</span>
+                                    <span class="${isApproved ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'} text-[9px] px-2 py-0.5 rounded-full font-bold">
+                                        ${r.status || 'Pending'}
+                                    </span>
+                                </div>
+                                <div class="text-[11px] text-zinc-300">
+                                    <span class="text-amber-400 font-medium">${r.date} at ${r.time}</span> • 
+                                    <span class="text-zinc-400">Phone: ${r.phone}</span> • 
+                                    <span class="text-zinc-400">Area: ${r.seating || 'Main Cafe Hall'}</span>
+                                </div>
+                                <div class="text-[10px] text-zinc-400 flex items-center space-x-2 pt-0.5">
+                                    <span>Txn ID: <strong class="text-amber-400 font-mono">${r.txid || 'N/A'}</strong></span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-1 shrink-0">
+                                <button onclick="toggleBookingStatus('${r.id}')" class="text-[10px] ${isApproved ? 'bg-zinc-800 text-zinc-400' : 'bg-emerald-500 text-zinc-950 font-bold'} px-2 py-1 rounded">
+                                    ${isApproved ? 'Mark Pending' : 'Approve'}
+                                </button>
+                                <button onclick="deleteReservation('${r.id}')" class="text-red-400 hover:text-red-300 p-1"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-3 pt-1 border-t border-zinc-800/80">
+                            ${r.idPhoto ? `
+                                <a href="${r.idPhoto}" target="_blank" class="flex items-center space-x-1 text-[10px] text-amber-400 hover:underline">
+                                    <img src="${r.idPhoto}" class="w-6 h-6 rounded object-cover border border-amber-500/40">
+                                    <span>View ID Photo</span>
+                                </a>
+                            ` : '<span class="text-[9px] text-zinc-500">No ID Photo</span>'}
+
+                            ${r.receiptPhoto ? `
+                                <a href="${r.receiptPhoto}" target="_blank" class="flex items-center space-x-1 text-[10px] text-emerald-400 hover:underline">
+                                    <img src="${r.receiptPhoto}" class="w-6 h-6 rounded object-cover border border-emerald-500/40">
+                                    <span>View Payment Receipt</span>
+                                </a>
+                            ` : ''}
+                        </div>
+                    `;
+                    resList.appendChild(div);
+                });
+            }
+
+            // Render Admin Menu Items List
+            const menuList = document.getElementById('admin-menu-list');
+            if (!menuList) return;
+            menuList.innerHTML = '';
+            menuItems.forEach(m => {
+                const div = document.createElement('div');
+                div.className = "bg-zinc-900 border border-zinc-800 p-2 rounded-lg flex items-center justify-between text-xs";
+                div.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <img src="${m.img}" class="w-8 h-8 rounded-md object-cover" onerror="this.src='https://placehold.co/100x100/18181b/d4af37?text=Menu'">
+                        <div>
+                            <span class="font-bold text-white block text-xs">${m.title}</span>
+                            <span class="text-amber-400 font-bold text-[11px]">${m.price} ETB</span> • <span class="capitalize text-zinc-400 text-[10px]">${categoryLabels[m.category] || m.category}</span>
+                        </div>
+                    </div>
+                    <button onclick="deleteMenuItem('${m.id}')" class="text-red-400 hover:text-red-300 p-1.5"><i class="fa-solid fa-trash"></i></button>
+                `;
+                menuList.appendChild(div);
+            });
+        }
+
+        // Initialize defaults & bind modal forms
+        window.onload = function() {
+            renderPublicMenu();
+            renderBankInfo();
+
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('res-date');
+            if (dateInput) {
+                dateInput.min = today;
+                dateInput.value = today;
+            }
+
+            const changePassForm = document.getElementById('change-pass-form');
+            if (changePassForm) {
+                changePassForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const curPass = document.getElementById('current-pass-input').value;
+                    const newPass = document.getElementById('new-pass-input').value.trim();
+                    const confPass = document.getElementById('confirm-pass-input').value.trim();
+                    const errEl = document.getElementById('change-pass-err');
+
+                    if (curPass !== adminPass) {
+                        errEl.innerText = "Incorrect current password!";
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+                    if (!newPass) {
+                        errEl.innerText = "New password cannot be empty.";
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+                    if (newPass !== confPass) {
+                        errEl.innerText = "New password and confirmation do not match!";
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+
+                    adminPass = newPass;
+                    localStorage.setItem('rakeb_admin_pass', adminPass);
+                    closeChangePassModal();
+                    showNotification("Admin password changed successfully!");
+                });
+            }
+
+            const confirmOkBtn = document.getElementById('confirm-modal-ok');
+            if (confirmOkBtn) {
+                confirmOkBtn.addEventListener('click', function() {
+                    if (typeof pendingConfirmCallback === 'function') {
+                        pendingConfirmCallback();
+                    }
+                    closeConfirmModal();
+                });
+            }
+        };
+    </script>
+
+    <!-- CHANGE PASSWORD MODAL WITH EYE ICONS -->
+    <div id="change-pass-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-sm rounded-2xl p-5 border border-amber-500/30 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+                <h3 class="text-base font-serif font-bold text-amber-500 flex items-center space-x-1.5">
+                    <i class="fa-solid fa-key text-xs"></i>
+                    <span>Change Admin Passcode</span>
+                </h3>
+                <button type="button" onclick="closeChangePassModal()" class="text-zinc-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="change-pass-form" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold mb-1">Current Password *</label>
+                    <div class="relative">
+                        <input type="password" id="current-pass-input" required class="input-field w-full rounded-lg pl-3 pr-9 py-2 text-xs focus:outline-none focus:border-amber-500" placeholder="Enter current password">
+                        <button type="button" onclick="togglePasswordVisibility('current-pass-input', 'eye-current-pass')" class="absolute inset-y-0 right-0 px-3 flex items-center text-zinc-400 hover:text-amber-500 transition-colors" title="Show/Hide Password">
+                            <i id="eye-current-pass" class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">New Password *</label>
+                    <div class="relative">
+                        <input type="password" id="new-pass-input" required class="input-field w-full rounded-lg pl-3 pr-9 py-2 text-xs focus:outline-none focus:border-amber-500" placeholder="Enter new password">
+                        <button type="button" onclick="togglePasswordVisibility('new-pass-input', 'eye-new-pass')" class="absolute inset-y-0 right-0 px-3 flex items-center text-zinc-400 hover:text-amber-500 transition-colors" title="Show/Hide Password">
+                            <i id="eye-new-pass" class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Confirm New Password *</label>
+                    <div class="relative">
+                        <input type="password" id="confirm-pass-input" required class="input-field w-full rounded-lg pl-3 pr-9 py-2 text-xs focus:outline-none focus:border-amber-500" placeholder="Confirm new password">
+                        <button type="button" onclick="togglePasswordVisibility('confirm-pass-input', 'eye-confirm-pass')" class="absolute inset-y-0 right-0 px-3 flex items-center text-zinc-400 hover:text-amber-500 transition-colors" title="Show/Hide Password">
+                            <i id="eye-confirm-pass" class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <p id="change-pass-err" class="hidden text-[10px] text-red-400 font-medium"></p>
+                <div class="flex items-center justify-end space-x-2 pt-1">
+                    <button type="button" onclick="closeChangePassModal()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium">Cancel</button>
+                    <button type="submit" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold">Save Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION MODAL -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-xs rounded-2xl p-4 border border-amber-500/30 space-y-3 text-center shadow-2xl">
+            <i class="fa-solid fa-triangle-exclamation text-2xl text-amber-500"></i>
+            <p id="confirm-modal-msg" class="text-xs leading-relaxed"></p>
+            <div class="flex items-center justify-center space-x-2 pt-1 text-xs">
+                <button type="button" onclick="closeConfirmModal()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium">Cancel</button>
+                <button type="button" id="confirm-modal-ok" class="px-4 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION BANNER -->
+    <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 bg-zinc-900 border border-amber-500/50 text-white px-4 py-2.5 rounded-xl shadow-2xl flex items-center space-x-2 text-xs">
+        <i class="fa-solid fa-circle-check text-amber-500"></i>
+        <span id="toast-message"></span>
+    </div>
+</body>
+</html>
